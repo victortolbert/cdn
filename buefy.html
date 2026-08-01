@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://unpkg.com/buefy/dist/css/buefy.min.css" />
+
+  <script src="https://unpkg.com/vue@3"></script>
+  <!-- Full bundle -->
+  <script src="https://unpkg.com/buefy/dist/buefy.min.js"></script>
+  <!-- Or: individual component -->
+  <script src="https://unpkg.com/buefy/dist/components/collapse"></script>
+</head>
+
+<body>
+  <div id="app">
+    <b-collapse :model-value="true" aria-id="contentIdForA11y1">
+      <template #trigger="props">
+        <b-button label="Toggle" />
+      </template>
+      <div class="notification">
+        This text shows and hides by clicking the "Toggle" button.
+      </div>
+    </b-collapse>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+    // From the full bundle
+    const { BButton } = Buefy;
+    // For an individual component
+    const { BCollapse } = Collapse;
+
+    const app = createApp({
+      components: { BButton, BCollapse }
+    });
+    app.mount("#app");
+  </script>
+</body>
+
+</html>
